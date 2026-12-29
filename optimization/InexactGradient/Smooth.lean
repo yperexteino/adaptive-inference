@@ -9,9 +9,9 @@ import Mathlib.Tactic
 /-!
 # Strongly convex functions with Lipschitz gradient
 
-Let `E` be a real Hilbert space, possibly of infinite dimension. We consider differentiable
+Let `E` be a real Hilbert space, possibly of infinite dimension. I consider differentiable
 functions `f : E → ℝ` which are `μ`-strongly convex and whose gradient is Lipschitz with
-constant `L`. In this file we prove that the gradient step with step size `2 / (μ + L)` is a
+constant `L`. In this file I prove that the gradient step with step size `2 / (μ + L)` is a
 contraction with factor `(L - μ) / (L + μ)`, and deduce that `f` has exactly one critical point.
 
 The only hypotheses are the ones in `SmoothStrong`. In particular the quadratic bounds, the

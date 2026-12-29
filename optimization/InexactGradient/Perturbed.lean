@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # Contractions with an error at every step
 
-Let `T` be a map on a metric space with `dist (T x) p ≤ q * dist x p`, where `q < 1`. We follow a
+Let `T` be a map on a metric space with `dist (T x) p ≤ q * dist x p`, where `q < 1`. I follow a
 sequence `x` for which `x (n+1)` is only within `δ n` of `T (x n)`.
 
 ## Main results

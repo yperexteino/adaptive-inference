@@ -4,7 +4,7 @@ import AdaptiveInference.BlindSpots.Game
 /-!
 # Codes on the sensor range
 
-A code is a list of centres in `[0,D]` whose bands of radius `e` are pairwise disjoint. We
+A code is a list of centres in `[0,D]` whose bands of radius `e` are pairwise disjoint. I
 show that `b` centres fit when `2*e*(b-1) < D`, and then use them to read one base `b` digit
 of a hidden index per query.
 

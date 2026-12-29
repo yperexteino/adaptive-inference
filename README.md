@@ -32,7 +32,7 @@ There are no unfinished proofs. The main theorems use at most the three standard
 
 ## Optimization with inexact gradient oracles
 
-Let $E$ be a real Hilbert space, not the zero space, and let $0<\mu\le L$. We consider differentiable functions $f:E\to\mathbb R$ which are $\mu$ strongly convex and whose gradient is Lipschitz with constant $L$. The minimizer $p$ is known to satisfy $\lVert p\rVert\le R$, where $R\ge0$. A method may ask for the gradient at any point $x$, and the reply can be any vector $y$ with $\lVert y-\nabla f(x)\rVert\le\varepsilon$, where $\varepsilon\ge0$. After finitely many queries it returns an estimate of $p$.
+Let $E$ be a real Hilbert space, not the zero space, and let $0<\mu\le L$. I consider differentiable functions $f:E\to\mathbb R$ which are $\mu$ strongly convex and whose gradient is Lipschitz with constant $L$. The minimizer $p$ is known to satisfy $\lVert p\rVert\le R$, where $R\ge0$. A method may ask for the gradient at any point $x$, and the reply can be any vector $y$ with $\lVert y-\nabla f(x)\rVert\le\varepsilon$, where $\varepsilon\ge0$. After finitely many queries it returns an estimate of $p$.
 
 The infimum of the accuracies that can be guaranteed is
 
@@ -74,7 +74,7 @@ The inequality is strict because the intervals are closed, and at equality two n
 
 Any sparse game that can be solved at all needs exactly $m^2$ queries in a fixed schedule. This follows from sparsity by a counting argument and has nothing to do with $e$ or $D$. So the gap between adaptive and fixed schedules is mainly a consequence of sparsity. Without this assumption one query can be enough for every $m$ (`dense_query`).
 
-If the range is too small for three queries we can use more of them. The table gives the case $m=512$, $e=1$, where every fixed schedule has at least 262144 queries.
+If the range is too small for three queries, more of them can be used. The table gives the case $m=512$, $e=1$, where every fixed schedule has at least 262144 queries.
 
 | Range | Adaptive queries | Theorem |
 |:--|:--|:--|
@@ -123,11 +123,11 @@ The lower bounds rest on `common_run`. Suppose two hidden states have a common p
 
 ### Constructive upper bounds
 
-The upper bounds come from explicit strategies. In the sensor game we read the hidden index digit by digit, and in the optimization part we use gradient descent and bisection.
+The upper bounds come from explicit strategies. In the sensor game I read the hidden index digit by digit, and in the optimization part I use gradient descent and bisection.
 
 ### Exact mathematical specifications
 
-We use `IsGreatest`, `IsLeast` and `IsGLB` to say precisely what kind of optimum is meant. The worst case error of gradient descent is attained, so it is a greatest element. The best accuracy over all methods is only known to be an infimum in a general Hilbert space, and we state it as a minimum on the line, where we can prove it.
+I use `IsGreatest`, `IsLeast` and `IsGLB` to say precisely what kind of optimum is meant. The worst case error of gradient descent is attained, so it is a greatest element. The best accuracy over all methods is only known to be an infimum in a general Hilbert space, and I state it as a minimum on the line, where I can prove it.
 
 ### Dependency architecture
 
@@ -212,12 +212,12 @@ lake exe records
 
 ## Limitations and open questions
 
-We make no claim that the results are new. The errors are bounded and adversarial throughout, and nothing is said about random noise. The range threshold is a statement about the existence of a game and does not say that a given game becomes solvable when the range increases. Accuracy in the optimization part is the distance to the minimizer, apart from one lower bound for function values. More details are in the notes of the two packages.
+I make no claim that the results are new. The errors are bounded and adversarial throughout, and nothing is said about random noise. The range threshold is a statement about the existence of a game and does not say that a given game becomes solvable when the range increases. Accuracy in the optimization part is the distance to the minimizer, apart from one lower bound for function values. More details are in the notes of the two packages.
 
 The following questions are open here.
 
-* Is the accuracy $\varepsilon/\mu$ attained in dimension two or more when $\mu<L$ and $R>\varepsilon/\mu$? For $\varepsilon=0$ we have not settled attainment on the line either.
-* What is the best guarantee for $f(z)-f(p)$, where $z$ is the output? The lower and upper bounds we have differ by a factor $L/\mu$.
+* Is the accuracy $\varepsilon/\mu$ attained in dimension two or more when $\mu<L$ and $R>\varepsilon/\mu$? For $\varepsilon=0$ I have not settled attainment on the line either.
+* What is the best guarantee for $f(z)-f(p)$, where $z$ is the output? My lower and upper bounds differ by a factor $L/\mu$.
 * What is the exact number of queries in the sensor game for $2e<D\le2e(m-1)$? At least four are needed for $m\ge4$ (`middle_regime`), and for $m=4$ the number is four (`four_hypotheses`).
 * How do the bounds for the sensor game change if a query may separate a few pairs instead of one?
 
@@ -232,6 +232,6 @@ Further references for the core package are in [`docs/NOTES.md`](docs/NOTES.md#r
 
 ## Author
 
-[yperexteino](https://github.com/yperexteino)
+Amol ([yperexteino](https://github.com/yperexteino))
 
 All rights reserved. The code is public so that it can be read, but it may not be copied, modified or redistributed without written permission. See [LICENSE](LICENSE).

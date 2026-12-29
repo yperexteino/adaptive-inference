@@ -3,7 +3,7 @@ import AdaptiveInference.BlindSpots.Threshold
 /-!
 # The hypotheses of the range threshold
 
-We look at what happens to `range_threshold` when the number of queries, the number of
+I look at what happens to `range_threshold` when the number of queries, the number of
 hypotheses or the sparsity assumption is changed.
 
 ## Main results
@@ -15,7 +15,7 @@ hypotheses or the sparsity assumption is changed.
 
 ## TODO
 
-Find the least number of queries for a given range between `2*e` and `2*e*(m-1)`. We only know
+Find the least number of queries for a given range between `2*e` and `2*e*(m-1)`. I only know
 that it is at least four and at most the bounds in `halving_upper` and `digit_upper`.
 -/
 

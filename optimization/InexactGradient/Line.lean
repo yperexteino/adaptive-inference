@@ -7,7 +7,7 @@ On the real line the best accuracy `min R (ε / μ)` is attained if `ε` is posi
 bisection with a different stopping rule, and it takes `n` queries as soon as `R * μ ≤ 2^n * ε`.
 The constant `L` does not enter.
 
-If the reply `y` at `x` satisfies `|y| ≤ ε`, the minimizer is within `ε / μ` of `x - y / μ` and we
+If the reply `y` at `x` satisfies `|y| ≤ ε`, the minimizer is within `ε / μ` of `x - y / μ` and I
 stop. Otherwise the sign of `y` is the sign of the derivative, and half of the interval can be
 discarded.
 -/
