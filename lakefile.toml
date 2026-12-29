@@ -1,0 +1,18 @@
+name = "adaptiveinference"
+version = "1.1.0"
+defaultTargets = ["AdaptiveInference"]
+testDriver = "Tests"
+
+[[lean_lib]]
+name = "AdaptiveInference"
+
+[[lean_lib]]
+name = "Tests"
+
+[[lean_exe]]
+name = "planner"
+root = "Examples.Planner"
+
+[[lean_exe]]
+name = "records"
+root = "Examples.Records"
