@@ -2,7 +2,7 @@ import AdaptiveInference.Strategy
 import AdaptiveInference.Archive.FaultyRow
 
 /-!
-# Adaptivity does not beat the noise limit
+# Adaptive strategies for the example with a faulty row
 
 One reading works exactly when `2*e < 9` (`one_query_iff`). Above that error, any number of
 adaptive readings fails as well.
@@ -16,7 +16,7 @@ means that A and C are sound, and `true` that B and C are. -/
 abbrev Plan := Strategy Rat
 
 /-- `Returns g e P b`: with replies within `e` of the fixed map `g`, some run of `P` ends in `b`.
-The error may change at every step. The map may not. -/
+The error may change from step to step, but `g` is fixed. -/
 abbrev Returns (g : Rat → Rat) (e : Rat) : Plan → Bool → Prop :=
   Run fun t y => gap (g t) y ≤ e
 

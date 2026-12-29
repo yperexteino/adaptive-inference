@@ -60,7 +60,7 @@ theorem Game.Solves.query_exists {G : Game Q m e D} {T : Strategy Q} (hm : 0 < m
   let ⟨q, _⟩ := s.separates hm hm
   ⟨q⟩
 
-/-- Three queries need range. The strategy and its first query are arbitrary. -/
+/-- The range needed for three queries. The strategy and its first query are arbitrary. -/
 theorem range_of_three (hm : 4 ≤ m) (he : 0 ≤ e) (G : Game Q m e D)
     (h : G.SolvableIn 3) : 2*e*((m : Rat)-1) < D := by
   obtain ⟨T, w, s⟩ := h

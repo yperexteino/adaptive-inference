@@ -92,5 +92,5 @@ this output changes, for example because a proof was left open.
 /-- info: 'Archive.parity_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Archive.parity_fixed
 
-/-- info: 'AdaptiveInference.common_run' depends on axioms: [propext] -/
+/-- info: 'AdaptiveInference.common_run' does not depend on any axioms -/
 #guard_msgs in #print axioms AdaptiveInference.common_run

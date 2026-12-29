@@ -1,16 +1,16 @@
 # Notes on the proofs
 
-These notes follow the Lean files and use the same names. All numbers are rational and all intervals are closed.
+These notes follow the Lean files of the main package and use the same names. The package on optimization has [its own notes](../optimization/README.md). All numbers are rational and all intervals are closed.
 
 ## Strategies
 
-A strategy is a tree. A leaf holds an answer, and a node holds a query together with a subtree for every rational reply. The trees may branch infinitely, but every branch is finite. A run fixes the hidden state at the start, and at each node the adversary picks any reply which that state permits. A strategy solves a problem if every run ends with the right answer.
+A strategy is a tree. A leaf holds an answer, and a node holds a query together with a subtree for every possible reply, which is a rational number throughout these notes. The trees may branch infinitely, but every branch is finite. A run fixes the hidden state at the start, and at each node the adversary picks any reply which that state permits. A strategy solves a problem if every run ends with the right answer.
 
 The lower bounds use one simple fact, `common_run`. If two hidden states have a common permitted reply to every query, then for any strategy there is a run which is possible for both and which ends in the same answer. The proof is by induction on the tree. So in order to show that two states cannot be told apart it is enough to look at single queries.
 
 ## The range threshold
 
-Suppose that $m\ge4$ and that a strategy solves a sparse game in three queries. We want to show $D>2e(m-1)$.
+Suppose that $m\ge4$ and $e\ge0$, and that a strategy solves a sparse game in three queries. We want to show $D>2e(m-1)$.
 
 Consider the hypotheses which are still possible after the first reply. We claim that there cannot be two on one side and three on the other (`exclude_six`). Say that two rows and three columns survive. The second query separates at most one pair, so after dropping a column we have two rows and two columns such that every row interval meets every column interval. If the two row intervals meet, then they and either column interval have a common point, because pairwise intersecting intervals on a line do. If the row intervals are disjoint then both column intervals cover the gap between them, and one row interval and both column intervals have a common point. In both cases some reply leaves two opposite pairs for the last query, which can separate only one.
 

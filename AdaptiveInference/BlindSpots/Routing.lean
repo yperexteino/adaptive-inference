@@ -39,7 +39,7 @@ theorem exclude_six (m : Nat) (hm : 4 ≤ m) (a b : Side)
     (x y : Rat → Side) (u w : Rat → Rat → Side)
     (s : ∀ v, Sparse m (x v) (y v)) (t : ∀ v z, Sparse m (u v z) (w v z))
     (win : ∀ v, Finish m a b (x v) (y v) (u v) (w v) v) : Excludes m a b := by
-  rintro i hi j hj ne ⟨v,ai,aj,b1,b2,b3⟩
+  rintro i hi j hj ne ⟨v,a₀,aj,b1,b2,b3⟩
   let good := fun k => Meet (x v i) (y v k) ∧ Meet (x v j) (y v k)
   have repair (k l : Nat) (hk : k < m) (hl : l < m) (diff : k ≠ l)
       (bad : ¬ good k) : good l := by
@@ -54,12 +54,12 @@ theorem exclude_six (m : Nat) (hm : 4 ≤ m) (a b : Side)
       (bk : Inside v (b k)) (bl : Inside v (b l)) (gk : good k) (gl : good l) : False := by
     by_cases h : Meet (x v i) (x v j)
     · obtain ⟨z,p,q,r⟩ := common_of_three h gk.1 gk.2
-      exact ne (t v z i hi k hk j hj k hk (win v z i hi k hk ai bk p r)
+      exact ne (t v z i hi k hk j hj k hk (win v z i hi k hk a₀ bk p r)
         (win v z j hj k hk aj bk q r)).1
     · have both := bridge _ _ _ _ h gk.1 gl.1 gk.2 gl.2
       obtain ⟨z,p,q,r⟩ := common_of_three gk.1 gl.1 both
-      exact diff (t v z i hi k hk i hi l hl (win v z i hi k hk ai bk p q)
-        (win v z i hi l hl ai bl p r)).2
+      exact diff (t v z i hi k hk i hi l hl (win v z i hi k hk a₀ bk p q)
+        (win v z i hi l hl a₀ bl p r)).2
   by_cases one : good 1
   · by_cases two : good 2
     · exact impossible 1 2 (by omega) (by omega) (by omega) b1 b2 one two

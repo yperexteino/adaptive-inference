@@ -9,7 +9,7 @@ hypotheses or the sparsity assumption is changed.
 ## Main results
 
 * `solvable_iff`: with any number of queries allowed, the range needed falls to `2*e < D`.
-* `small_threshold`: for `m ≤ 3` three queries need only `2*e < D`, so `4 ≤ m` is needed.
+* `small_threshold`: for `1 ≤ m ≤ 3` three queries need only `2*e < D`, so `4 ≤ m` is needed.
 * `halving_upper`: below the threshold, about `2*log₂ m` queries still suffice.
 * `dense_query`: without sparsity, one query is enough for every `m`.
 
@@ -109,7 +109,7 @@ theorem middle_regime {m : Nat} (hm : 4 ≤ m) {e D : Rat} (he : 0 ≤ e)
 
 /-! ### Up to three hypotheses per side
 
-For `m ≤ 3` three queries already suffice at the floor `2*e < D`. The game below has range
+For `1 ≤ m ≤ 3` three queries already suffice at the floor `2*e < D`. The game below has range
 `2*e + 6*s` with any `s > 0`. Its bands overlap in a zigzag instead of being disjoint,
 so that each reply leaves at most two hypotheses on either side. -/
 
@@ -317,7 +317,7 @@ theorem Zigzag.exists_slack {e D : Rat} (he : 0 ≤ e) (h : 2*e < D) :
     ∃ p : Zigzag.Slack, p.e = e ∧ 2*p.e + 6*p.s = D :=
   ⟨⟨e, (D-2*e)/6, he, (Rat.lt_div_iff (by decide +kernel)).2 (by grind)⟩, rfl, by grind⟩
 
-/-- With at most three hypotheses per side, a game solvable in three queries exists exactly when
+/-- With one, two or three hypotheses per side, a game solvable in three queries exists exactly when
 `2*e < D`. For `m = 3` this is half of what the formula `2*e*(m-1)` would ask, so the hypothesis
 `4 ≤ m` in `range_threshold` is needed. -/
 theorem small_threshold {m : Nat} (h₁ : 1 ≤ m) (h₃ : m ≤ 3) {e D : Rat} (he : 0 ≤ e) :
